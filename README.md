@@ -1,17 +1,24 @@
 # Life Assistant AI
 
-AI-асистент для збереження та пошуку побутових і подружніх ситуацій на основі вашого особистого досвіду.
+AI-асистент для збереження та пошуку побутових ситуацій на основі вашого особистого досвіду.
+Векторний пошук + LangGraph-агент синтезують поради з минулих записів.
+
+## Вимоги
+
+- Python 3.12+
+- Node.js 18+
+- Docker & Docker Compose
 
 ## Швидкий старт
 
-### 1. Налаштування змінних середовища
+### 1. Змінні середовища
 
 ```bash
 cp .env.example .env
 # Відредагуйте .env і вкажіть свій OpenAI API key
 ```
 
-### 2. Запуск бази даних
+### 2. База даних
 
 ```bash
 docker compose up -d
@@ -26,16 +33,12 @@ python -m venv .venv
 # або: source .venv/bin/activate (Linux/Mac)
 
 pip install -r requirements.txt
-
-# Застосування міграцій
 alembic upgrade head
-
-# Запуск сервера
 uvicorn app.main:app --reload
 ```
 
-API доступний за адресою: http://localhost:8000
-Документація: http://localhost:8000/docs
+- API: http://localhost:8000
+- Swagger docs: http://localhost:8000/docs
 
 ### 4. Frontend
 
@@ -45,14 +48,17 @@ npm install
 npm run dev
 ```
 
-Інтерфейс доступний за адресою: http://localhost:5173
+- UI: http://localhost:5173
 
 ## Архітектура
 
-- **Backend**: FastAPI + SQLAlchemy + Alembic
-- **AI**: OpenAI `text-embedding-3-small` + `gpt-4o-mini`
-- **Database**: PostgreSQL 16 + pgvector
-- **Frontend**: React + TypeScript + Vite
+| Шар | Технологія |
+|-----|-----------|
+| Backend | FastAPI + SQLAlchemy + Alembic |
+| AI Agent | LangGraph + LangChain + OpenAI `gpt-4o-mini` |
+| Embeddings | OpenAI `text-embedding-3-small` |
+| Database | PostgreSQL 16 + pgvector |
+| Frontend | React + TypeScript + Vite |
 
 ## Функціональність
 
