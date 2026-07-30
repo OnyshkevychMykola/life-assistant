@@ -18,15 +18,25 @@ Classify the user input into one of two intents:
 - "ask_for_advice": the user is asking for advice, guidance, or looking for similar past experiences
 
 Respond with ONLY a JSON object:
-{"intent": "save_situation"} or {"intent": "ask_for_advice"}
+{{"intent": "save_situation"}} or {{"intent": "ask_for_advice"}}
 
 User input:
 {user_input}"""
 
-_WRITE_DECISION_PROMPT = """You are a memory management agent. Decide whether the following interaction should be saved as a long-term memory episode.
+_WRITE_DECISION_PROMPT = """You are a memory management agent. Decide whether the following interaction should be saved as a long-term personal memory episode.
 
-Save (SAVE) if: the content describes a real situation with outcome/lesson, contains a useful insight, or the user explicitly wants it remembered.
-Skip (SKIP) if: it is a simple question, casual conversation, or one-time lookup with no future value.
+Save (SAVE) ONLY if one of these is true:
+- The user EXPLICITLY asked to save/remember something (e.g., "запиши", "запам'ятай", "хочу зберегти", "save this")
+- The user described a PERSONAL EXPERIENCE they lived through, with a clear outcome or lesson learned
+
+Skip (SKIP) if any of these apply:
+- It is a general question (recipes, facts, definitions, prices, how-to instructions)
+- It is a request for advice or information without a personal experience described
+- It is a simple factual lookup or search
+- There is no specific personal situation or outcome in the user's message
+- The topic is general knowledge, not personal history
+
+When in doubt — SKIP. Only save clear personal experiences or explicit save requests.
 
 If SAVE, also extract structured fields for storage.
 
